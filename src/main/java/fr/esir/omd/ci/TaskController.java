@@ -5,22 +5,32 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class TaskController {
+
+    private static final Logger logger = LoggerFactory.getLogger(TaskController.class);
+
     @FXML
     private TextField titleField;
+
     @FXML
     private TextArea descriptionField;
+
     @FXML
     private Button saveJsonButton;
+
     @FXML
     private Button saveCsvButton;
+
     @FXML
     private Button savePdfButton;
 
     private TaskManager manager;
     private FileHandler fileHandler;
 
-    public TaskController(){
+    public TaskController() {
         manager = new TaskManager();
         fileHandler = new FileHandler();
     }
@@ -36,7 +46,7 @@ public class TaskController {
         String description = descriptionField.getText();
 
         if (title.isEmpty() || description.isEmpty()) {
-            System.out.println("Les champs Titre et Description doivent être remplis.");
+            logger.warn("Les champs Titre et Description doivent être remplis.");
             return;
         }
 
@@ -48,17 +58,20 @@ public class TaskController {
                 case "json":
                     fileHandler.saveAsJson(manager.getTasks(), "tasks.json");
                     break;
+
                 case "csv":
                     fileHandler.saveAsCsv(manager.getTasks(), "tasks.csv");
                     break;
+
                 case "pdf":
                     fileHandler.generatePdf(manager.getTasks(), "tasks.pdf");
                     break;
+
                 default:
-                    System.out.println("Format non supporté : " + format);
+                    logger.error("Format non supporté : {}", format);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Échec de l'enregistrement au format {}", format, e);
         }
     }
 }
