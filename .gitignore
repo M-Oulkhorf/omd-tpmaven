@@ -1,0 +1,20 @@
+# Compilation / Maven
+target/
+*.class
+
+# Logs (Partie 6)
+logs/
+*.log
+
+# Fichiers produits par l'application (Parties 3 et 5)
+tasks.json
+tasks.csv
+tasks.pdf
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
