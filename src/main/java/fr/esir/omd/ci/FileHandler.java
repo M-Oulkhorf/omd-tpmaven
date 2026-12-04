@@ -17,10 +17,20 @@ import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 
+/**
+ * Enregistre une liste de tâches dans un fichier, au format JSON, CSV ou PDF.
+ */
 public class FileHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(FileHandler.class);
 
+    /**
+     * Enregistre les tâches au format JSON (mise en forme lisible).
+     *
+     * @param tasks les tâches à enregistrer
+     * @param filePath chemin du fichier JSON à créer
+     * @throws IOException si le fichier ne peut pas être écrit
+     */
     public void saveAsJson(List<Task> tasks, String filePath) throws IOException {
         logger.debug("Écriture de {} tâche(s) dans {}", tasks.size(), filePath);
 
@@ -32,6 +42,14 @@ public class FileHandler {
         logger.info("Fichier {} écrit avec succès", filePath);
     }
 
+    /**
+     * Enregistre les tâches au format CSV, avec une ligne d'en-tête
+     * ({@code Title, Description, Completed}).
+     *
+     * @param tasks les tâches à enregistrer
+     * @param filePath chemin du fichier CSV à créer
+     * @throws IOException si le fichier ne peut pas être écrit
+     */
     public void saveAsCsv(List<Task> tasks, String filePath) throws IOException {
         logger.debug("Écriture de {} tâche(s) dans {}", tasks.size(), filePath);
 
@@ -49,6 +67,14 @@ public class FileHandler {
         logger.info("Fichier {} écrit avec succès", filePath);
     }
 
+    /**
+     * Génère un document PDF contenant les tâches (titre, description, état).
+     *
+     * @param tasks les tâches à enregistrer
+     * @param filePath chemin du fichier PDF à créer
+     * @throws DocumentException si le document PDF ne peut pas être construit
+     * @throws IOException si le fichier ne peut pas être écrit
+     */
     public void generatePdf(List<Task> tasks, String filePath) throws DocumentException, IOException {
         logger.debug("Écriture de {} tâche(s) dans {}", tasks.size(), filePath);
 

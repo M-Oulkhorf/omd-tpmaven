@@ -8,6 +8,10 @@ import javafx.scene.control.TextField;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Contrôleur de la fenêtre principale ({@code TaskView.fxml}) : récupère la
+ * saisie de l'utilisateur et enregistre la tâche au format choisi.
+ */
 public class TaskController {
 
     private static final Logger logger = LoggerFactory.getLogger(TaskController.class);
@@ -30,17 +34,32 @@ public class TaskController {
     private TaskManager manager;
     private FileHandler fileHandler;
 
+    /**
+     * Crée le contrôleur avec un gestionnaire de tâches et un gestionnaire de
+     * fichiers.
+     */
     public TaskController() {
         manager = new TaskManager();
         fileHandler = new FileHandler();
     }
 
+    /**
+     * Initialise les boutons : appelée automatiquement par JavaFX après le
+     * chargement du FXML.
+     */
     public void initialize() {
         saveJsonButton.setOnAction(e -> saveTask("json"));
         saveCsvButton.setOnAction(e -> saveTask("csv"));
         savePdfButton.setOnAction(e -> saveTask("pdf"));
     }
 
+    /**
+     * Crée une tâche à partir des champs saisis puis l'enregistre au format
+     * demandé. Rien n'est fait si le titre ou la description est vide.
+     *
+     * @param format le format de sortie : {@code "json"}, {@code "csv"} ou
+     *     {@code "pdf"}
+     */
     private void saveTask(String format) {
         String title = titleField.getText();
         String description = descriptionField.getText();
