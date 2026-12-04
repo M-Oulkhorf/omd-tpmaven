@@ -11,6 +11,11 @@
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 
+  <scm>
+    <connection>scm:git:https://github.com/M-Oulkhorf/omd-tpmaven.git</connection>
+    <url>https://github.com/M-Oulkhorf/omd-tpmaven</url>
+  </scm>
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
@@ -166,6 +171,33 @@
         <configuration>
           <mainClass>fr.esir.omd.ci.App</mainClass>
         </configuration>
+      </plugin>
+      <!-- Plugin SCM -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-scm-plugin</artifactId>
+        <version>2.1.0</version>
+      </plugin>
+      <!-- Plugin changelog -->
+      <plugin>
+        <groupId>se.bjurr.gitchangelog</groupId>
+        <artifactId>git-changelog-maven-plugin</artifactId>
+        <version>2.2.0</version>
+        <executions>
+          <execution>
+            <id>GenerateGitChangelogTemplateFromFile</id>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>git-changelog</goal>
+            </goals>
+            <configuration>
+              <useIntegrations>true</useIntegrations>
+              <templateFile>src/main/resources/changelog.mustache</templateFile>
+              <readableTagName>-([^-]+?)$</readableTagName>
+              <file>CHANGELOG.md</file>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
       <!-- rapports -->
       <plugin>
